@@ -22,8 +22,9 @@ The discovery name `upe-v5-6` preserves existing installations and invocations.
 2. **Do the requested work.**
    - **Audit or compare.** Lead with the verdict. Rank findings by the damage
      they can cause and give a concrete failure case for each. Mark findings
-     grounded in deployment evidence and label hypotheses. Apply rubrics qualitatively by default. Report numeric scores only on
-     request or when a common scale materially helps compare candidates.
+     grounded in deployment evidence and label hypotheses. Include a rewrite
+     when requested. Edit the source only when authorized. Apply rubrics
+     qualitatively unless a numeric score is requested or helps compare candidates.
    - **Create or revise.** Edit the file in place when authorized, or create it
      at the requested path. Preserve explicit constraints. Deliver a draft in
      chat when requested or when a writable target is unavailable.
@@ -36,7 +37,8 @@ The discovery name `upe-v5-6` preserves existing installations and invocations.
 4. **Verify and repair.** Inspect the changed artifact and run relevant checks.
    For a skill change, check package structure, discovery, and behavior
    separately. Name the selected path and check the expected effect in the
-   target runtime when available. Never claim a check you did not run.
+   target runtime when available. Count only declared cases with recorded
+   passing results for the tested version. Never claim a check you did not run.
 5. **Deliver.** Report the artifact, material changes, checks, and unresolved
    items. Stop when the requested acceptance criteria pass.
 
@@ -56,7 +58,8 @@ The discovery name `upe-v5-6` preserves existing installations and invocations.
 
 ## Assurance and delivery
 
-Ordinary work uses `STANDARD`, with checks and targeted repair. A request
+Simple audits under automatic selection use `DIRECT` with a proportionate
+self-check. Create, revise, and implement use `STANDARD` with targeted checks. A request
 for formal framework release uses `INDEPENDENT_ONCE` under automatic mode
 selection. Preserve the validated candidate if independent review is unavailable
 and report the release gate separately. Use `FULL_LOOP` only when explicitly

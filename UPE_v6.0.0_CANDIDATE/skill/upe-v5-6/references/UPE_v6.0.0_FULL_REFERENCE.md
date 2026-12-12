@@ -1121,7 +1121,7 @@ Representative required cases:
 | Full-loop cosmetic churn | bounded stop; no forced rewrite |
 | Formal release without reviewer | no false `PASS`; candidate preserved |
 
-Machine-readable cases are in `evals/acceptance_cases.yaml` and the skill eval directory. Treat the cases as specifications until they run. Record observed results by surface, candidate, and case.
+Machine-readable cases are in `evals/acceptance_cases.yaml` and the skill eval directory. Treat the cases as specifications until they run. Count a declared case as verified only when a passing result identifies the tested version, runtime, and observations. Keep unverified cases visible.
 
 ## 25. Deployment and Ready State
 
@@ -1153,7 +1153,7 @@ Compact operating loop:
 
 1. Inspect the artifact, its instruction chain, overlapping siblings, validators, and target surface.
 2. Frame in one line only when the request is ambiguous or multi-step.
-3. Edit or create the artifact — or, for evaluation: verdict, misfire-anchored findings, rewrite.
+3. For an audit, deliver the verdict, ranked findings with concrete failures, and supporting evidence. Include a rewrite when requested. Edit or create the source only when authorized.
 4. Validate with what exists; repair the failed delta.
 5. Report in a few lines; stop at done; keep task outcome and release status separate.
 6. Apply only selected assurance; external effects follow host policy and matching authority.

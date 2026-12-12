@@ -28,15 +28,17 @@ Reviewed 2026-12-12 against OpenAI's
    legacy copies. Check the effective path instead of assuming a name is unique.
 2. Run `python scripts/validate_package.py .` from the skill root. It checks
    package content. Discovery requires a fresh or refreshed skill list.
-3. Find the exact skill path in the picker or a skill-list response. Codex
-   can list multiple same-name skills. Within the chosen client, bind the
-   intended skill explicitly by name and path when duplicate roots exist.
-4. Invoke the skill against a concrete task. Verify the observable effect,
-   selected path where exposed, and reference reads when the task needs them.
-   An implicit trigger needs a separate behavioral case. Name availability,
-   explicit invocation, and implicit routing as separate checks.
-5. If a duplicate or stale copy is listed, inspect its root and version before
-   modifying it. Preserve a rollback copy outside scanned skill roots.
+3. Before qualifying discovery, refresh the normal skill inventory and verify
+   exactly one enabled `upe-v5-6` path. Confirm that the selected file identifies
+   UPE 6. While duplicates remain, bind the intended skill explicitly by name
+   and path. Codex supports disabling individual copies by exact path in
+   `[[skills.config]]`. Keep a rollback before changing the local installation.
+4. In a fresh session, invoke that path against a concrete task and verify the
+   result and any reference reads. Record this as explicit invocation evidence.
+5. Measure implicit routing separately under the normal inventory with fresh
+   positive and negative cases and text input only. Record the selected path
+   when observable. If the runtime strips descriptions or the path evidence
+   is unavailable, mark the implicit result inconclusive and give the reason.
 
 Use `GPT_RUNTIME_PROFILE.md` for decisions specific to ChatGPT, Work, Custom
 GPTs, or the API.

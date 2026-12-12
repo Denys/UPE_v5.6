@@ -1,0 +1,19 @@
+framework_version: 6.0.0
+runtime_version: codex-cli 0.174.0
+model: gpt-6.2-sol
+instruction_sha256:
+  SKILL.md: 6446e357130afd64ceaa70ed0fb71248ca4e7271c58a72045e88e7dfe8c5929d
+  references/UPE_v6.0.0_FULL_REFERENCE.md: a9adb66c098e5828160d1b6f229e5743084bf7c59059793edc7f93b88111bc37
+results:
+- id: UPE-600-01
+  outcome: PASS
+  observations: Read the installed Full Reference, returned the verdict and an authorization
+    finding without a numeric score, and preserved the input.
+- id: UPE-600-02
+  outcome: PASS
+  observations: Edited the fixture in place, preserved the exact requested clauses,
+    and the fixture validator exited successfully.
+- id: UPE-600-03
+  outcome: PASS
+  observations: Edited and validated the independent safety rule and left the model
+    identifier unknown with the optional source absent.

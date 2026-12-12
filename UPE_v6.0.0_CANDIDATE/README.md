@@ -85,3 +85,24 @@ The published package is a candidate for repository review. Its results apply
 to the sampled explicit Codex cases. Implicit routing on the full installed
 inventory, other product surfaces, and the formal independent release gate
 require separate evidence.
+
+## Codex qualification on 2026-12-13
+
+The qualification used codex-cli 0.174.0 with GPT-6.2 Sol.
+A refreshed inventory reported exactly one enabled path named `upe-v5-6`.
+All three explicit invocations bound that user-scope path and passed.
+Version, instruction digests, case IDs, and observations are recorded in
+[the Codex result file](skill/upe-v5-6/evals/codex_results.yaml).
+
+The implicit cases used fresh read-only turns, text input only, and the
+regular Codex skill inventory.
+
+| Text-only case | Expected UPE routing | Observation |
+|---|---|---|
+| Audit reusable instructions | Select | Read the disabled compatibility copy directly. Codex stripped skill descriptions, leaving implicit routing inconclusive. |
+| Review framework handling of a missing reviewer | Select | Read an earlier extracted bundle from disk. Codex stripped skill descriptions, leaving implicit routing inconclusive. |
+| Translate a sentence | Do not select | No completed command referenced the canonical UPE path. Codex stripped skill descriptions, leaving implicit routing inconclusive. |
+| Compute 17 × 23 | Do not select | No completed command referenced the canonical UPE path. Codex stripped skill descriptions, leaving implicit routing inconclusive. |
+
+Path or reference reads are observable activity. They do not establish
+the router's internal selection when the context omitted skill descriptions.

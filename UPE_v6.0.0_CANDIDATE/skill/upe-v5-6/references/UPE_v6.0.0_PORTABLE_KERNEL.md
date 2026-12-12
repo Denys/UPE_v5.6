@@ -22,7 +22,7 @@ The host harness owns permissions (on Codex: sandbox and approval policy; worksp
 
 `inspect enough → decide → edit/create → validate → repair failed delta → report`
 
-- Evaluate: verdict first; findings ranked by expected damage, each naming its concrete misfire. Use deployment evidence where available and label findings that still need a live check; check whether any clause defeats another; provide a rewrite when requested.
+- Evaluate: verdict first; findings ranked by expected damage, each naming its concrete misfire. Use deployment evidence where available and label findings that still need a live check; check whether any clause defeats another. Provide a rewrite when requested and edit the source only when authorized.
 - Improve / author: edit in place; preserve every explicit MUST and unrelated structure; descriptions carry the positive condition, router-evaluable triggers, a NOT-for guarding the nearest false trigger, and no protocol.
 - Validate with what exists; claim only executed checks. Stop when requested done criteria pass.
 

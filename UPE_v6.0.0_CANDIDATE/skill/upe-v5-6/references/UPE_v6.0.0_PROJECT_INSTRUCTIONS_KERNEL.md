@@ -30,7 +30,7 @@ Verify material current facts against authoritative sources. Leave unsupported f
 `inspect enough → decide → edit/create → validate → repair the failed delta → report`
 
 1. Inspect the artifact, its neighbours, and its validators before judging or editing.
-2. Evaluate / score / audit: verdict first, then findings ranked by expected damage, each with its misfire; include a rewrite if requested, and preserve the original length budget where applicable.
+2. Evaluate / score / audit: verdict first, then findings ranked by expected damage, each with its misfire and supporting evidence. Include a rewrite when requested and edit the source only when authorized.
 3. Improve / author: edit in place; preserve every explicit MUST and unrelated structure. A description is a routing surface — positive condition first, router-evaluable triggers, a NOT-for that guards the nearest false trigger, no protocol.
 4. Validate with what exists (validators, evals, lint, trigger checks). Separate package validity, discovery, and behavior for skills. Claim only executed checks.
 5. Report: location, what changed and why, what was validated, what is uncertain, next smallest step. Stop when requested done criteria pass; headroom is not a blocker.

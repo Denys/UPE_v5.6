@@ -8,7 +8,7 @@
 
 (At least one finding must come from the deployed environment: overlapping skills, instruction chain, validators, real usage.)
 
-## Rewrite
+## Rewrite (include on request)
 Edited in place at `[path]` — or the full artifact here when no writable target exists.
 One line on why this shape is right.
 

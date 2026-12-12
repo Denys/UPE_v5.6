@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 import sys
 from pathlib import Path
@@ -42,6 +43,7 @@ REQUIRED = (
     "references/SOURCE_MAP.md",
     "references/WEB_WORK_NATIVE_SUBAGENT_ADAPTER.md",
     "scripts/validate_package.py",
+    "scripts/test_validate_package.py",
     *KERNEL_LIMITS,
     *VERSION_FIELDS,
     *CSV_HEADERS,
@@ -102,6 +104,63 @@ def validate_metadata(root: Path, skill: str, errors: list[str]) -> None:
             errors.append(f"agents/openai.yaml {icon} is missing")
 
 
+def validate_evidence(root: Path, suite: dict, case_ids: set[str], errors: list[str]) -> None:
+    verified = suite["verified_on_codex"]
+    if not isinstance(verified, list) or any(not isinstance(case_id, str) for case_id in verified):
+        raise ValueError("verified_on_codex must be a list of case IDs")
+    verified_ids = set(verified)
+    if len(verified_ids) != len(verified):
+        errors.append("duplicate verified case ID")
+    for case_id in sorted(verified_ids - case_ids):
+        errors.append(f"unknown verified case ID: {case_id}")
+
+    status = suite["execution_status"]
+    if status == "PARTIAL":
+        if not verified_ids or not verified_ids < case_ids:
+            errors.append("PARTIAL requires a nonempty proper subset of declared cases")
+    elif status == "COMPLETE":
+        if verified_ids != case_ids:
+            errors.append("COMPLETE requires verification of every declared case")
+    elif status != "NOT_RUN" or verified_ids:
+        errors.append("invalid execution status for the verified case set")
+
+    evidence_path = "evals/codex_results.yaml"
+    if not (root / evidence_path).is_file():
+        if verified_ids:
+            errors.append("each verified case requires a recorded PASS")
+        return
+
+    run = load_yaml(root, evidence_path)
+    records = run["results"]
+    if not isinstance(records, list):
+        raise ValueError("Codex results must be a list of records")
+    records_by_id = {}
+    for record in records:
+        case_id = record["id"]
+        if case_id not in case_ids:
+            errors.append(f"unknown Codex result case ID: {case_id}")
+        if case_id in records_by_id:
+            errors.append(f"duplicate Codex result: {case_id}")
+        records_by_id[case_id] = record
+    for case_id in sorted(verified_ids):
+        record = records_by_id.get(case_id, {})
+        observations = record.get("observations")
+        if record.get("outcome") != "PASS" or not isinstance(observations, str) or not observations.strip():
+            errors.append(f"{case_id} requires a recorded PASS with observations")
+    if any(record["outcome"] == "PASS" for case_id, record in records_by_id.items() if case_id not in verified_ids):
+        errors.append("a recorded PASS is missing from verified_on_codex")
+    if records:
+        if run["framework_version"] != VERSION:
+            errors.append("Codex results framework version mismatch")
+        for field in ("runtime_version", "model"):
+            if not isinstance(run[field], str) or not run[field].strip():
+                errors.append(f"Codex results require {field}")
+        for relative in ("SKILL.md", FULL_REFERENCE):
+            digest = hashlib.sha256(text_at(root, relative).encode("utf-8")).hexdigest()
+            if run["instruction_sha256"].get(relative) != digest:
+                errors.append(f"Codex results instruction digest mismatch: {relative}")
+
+
 def validate_evals(root: Path, errors: list[str]) -> None:
     for relative, fields in VERSION_FIELDS.items():
         value = load_yaml(root, relative)
@@ -114,8 +173,9 @@ def validate_evals(root: Path, errors: list[str]) -> None:
             rows = list(csv.reader(handle))
         if not rows or rows[0] != header or any(len(row) != len(header) for row in rows):
             errors.append(f"CSV schema mismatch: {relative}")
-    cases = load_yaml(root, "evals/acceptance_cases.yaml")["cases"]
-    ids = [case["id"] for case in cases]
+    suite = load_yaml(root, "evals/acceptance_cases.yaml")
+    ids = [case["id"] for case in suite["cases"]]
+    validate_evidence(root, suite, set(ids), errors)
     if len(ids) != len(set(ids)):
         errors.append("duplicate acceptance case ID")
     missing = REQUIRED_CASE_IDS.difference(ids)
