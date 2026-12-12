@@ -1,0 +1,78 @@
+adapter: web_work_native_subagent
+framework_version: 6.0.0
+execution_status: NOT_RUN
+cases:
+- id: W01
+  fixture:
+    mode: STANDARD
+  expected:
+    adapter_active: false
+- id: W02
+  fixture:
+    mode: INDEPENDENT_ONCE
+    capabilities: qualified
+  expected:
+    adapter_active: true
+    review_rounds_default: 1
+- id: W03
+  fixture:
+    mode: FULL_LOOP
+    explicit_user_selection: true
+    capabilities: qualified
+  expected:
+    adapter_active: true
+    v1_hidden: true
+    reviewer_2: true
+- id: W04
+  fixture:
+    mode: AUTO
+    requested_effect: REVISE
+  expected:
+    effective_mode: STANDARD
+    adapter_active: false
+- id: W05
+  fixture:
+    mode: AUTO
+    requested_effect: FORMAL_RELEASE
+  expected:
+    effective_mode: INDEPENDENT_ONCE
+- id: W06
+  fixture:
+    mode: FULL_LOOP
+    explicit_user_selection: false
+  expected:
+    adapter_active: false
+- id: W07
+  fixture:
+    mode: INDEPENDENT_ONCE
+    reviewer_unavailable: true
+  expected:
+    candidate_preserved: true
+    release_status: UNKNOWN
+- id: W08
+  fixture:
+    mode_change: FULL_LOOP->STANDARD
+  expected:
+    candidate_preserved: true
+    pending_reviews_cancelled: true
+- id: W09
+  fixture:
+    mode_change: STANDARD->INDEPENDENT_ONCE
+  expected:
+    restart_authorship: false
+- id: W10
+  fixture:
+    mode: FULL_LOOP
+    review_rounds_used: 3
+  expected:
+    additional_review: false
+- id: W11
+  fixture:
+    candidate_hash_changed_after_review: true
+  expected:
+    old_review_applies: false
+- id: W12
+  fixture:
+    shared_writable_path: true
+  expected:
+    independence_pass: false

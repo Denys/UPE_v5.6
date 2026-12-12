@@ -1,0 +1,9 @@
+interface:
+  display_name: UPE 6
+  short_description: Evaluate and improve instruction artifacts, build-first
+  default_prompt: Use $upe-v5-6 on the named instruction artifact. Edit the real
+    file when the request calls for an edit, verify the result, and report it.
+  icon_small: ./assets/icon.svg
+  icon_large: ./assets/icon.svg
+policy:
+  allow_implicit_invocation: true
