@@ -1,0 +1,544 @@
+{
+  "title": "UPE 6.0.0 · struttura e modifiche",
+  "pages": [
+    {
+      "name": "Struttura",
+      "title": "UPE 6.0.0 · struttura della skill (source: Denys/UPE_v5.6 · agent/upe-6-foundation @ 8d03a77)",
+      "nodes": [
+        {
+          "id": "upe",
+          "label": "<b>UPE 6.0.0</b>\nAvvio Explore\n$upe-v5-6",
+          "kind": "audio",
+          "x": 70,
+          "y": 137,
+          "w": 224,
+          "h": 88,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "inspect",
+          "label": "<b>1 · Ispeziona</b>\nArtefatto, istruzioni,\nruntime e controlli",
+          "kind": "audio",
+          "x": 365,
+          "y": 137,
+          "w": 224,
+          "h": 88,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "work",
+          "label": "<b>2 · Esegui</b>\nAudit oppure revisione\ndell’artefatto",
+          "kind": "audio",
+          "x": 660,
+          "y": 137,
+          "w": 224,
+          "h": 88,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "verify",
+          "label": "<b>3 · Verifica e correggi</b>\nControlli mirati e\nriparazione del difetto",
+          "kind": "audio",
+          "x": 955,
+          "y": 137,
+          "w": 224,
+          "h": 88,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "deliver",
+          "label": "<b>4 · Consegna</b>\nEsito, evidenze e\npunti ancora aperti",
+          "kind": "audio",
+          "x": 1250,
+          "y": 137,
+          "w": 224,
+          "h": 88,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "kernel",
+          "label": "<b>Kernel di progetto</b>\nIstruzioni sempre attive\n+ kernel portabile",
+          "kind": "reference",
+          "x": 70,
+          "y": 352,
+          "w": 224,
+          "h": 90,
+          "src": "VERIFIED FULL_REFERENCE §3",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "reference",
+          "label": "<b>FULL_REFERENCE</b>\nRubriche, contratti,\ncriteri e template",
+          "kind": "reference",
+          "x": 365,
+          "y": 352,
+          "w": 224,
+          "h": 90,
+          "src": "VERIFIED FULL_REFERENCE §3",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "profiles",
+          "label": "<b>Profili runtime</b>\nCodex · ChatGPT · Work\nCustom GPT · API",
+          "kind": "reference",
+          "x": 660,
+          "y": 352,
+          "w": 224,
+          "h": 90,
+          "src": "VERIFIED SKILL.md e profili runtime",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "assurance",
+          "label": "<b>Modalità di verifica</b>\nSTANDARD · controlli interni\nINDEPENDENT_ONCE · un revisore\nFULL_LOOP · solo su richiesta",
+          "kind": "reference",
+          "x": 938,
+          "y": 352,
+          "w": 258,
+          "h": 90,
+          "src": "VERIFIED FULL_REFERENCE §§10, 26",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;fontSize=14;"
+        },
+        {
+          "id": "evidence",
+          "label": "<b>Stato ed eval</b>\nCheckpoint per ripresa,\nfixture e validatore",
+          "kind": "reference",
+          "x": 1250,
+          "y": 352,
+          "w": 224,
+          "h": 90,
+          "src": "VERIFIED FULL_REFERENCE §§3, 19, 24",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "charter",
+          "label": "<b>Principi conservati</b>\nAutorità ed evidenza distinte\nBlocchi solo sui passi dipendenti",
+          "kind": "hw",
+          "x": 53,
+          "y": 532,
+          "w": 258,
+          "h": 96,
+          "src": "VERIFIED FULL_REFERENCE §2",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;fontStyle=0;"
+        },
+        {
+          "id": "rubric",
+          "label": "<b>NOVITÀ · Rubrica</b>\nAudit qualitativo di default\nNumeri su richiesta o confronto",
+          "kind": "control",
+          "x": 348,
+          "y": 532,
+          "w": 258,
+          "h": 96,
+          "src": "VERIFIED FULL_REFERENCE §15",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "caps",
+          "label": "<b>Capacità e strumenti</b>\nCaricati quando incidono\nsul risultato",
+          "kind": "hw",
+          "x": 660,
+          "y": 532,
+          "w": 224,
+          "h": 96,
+          "src": "VERIFIED FULL_REFERENCE §§3, 7",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;fontStyle=0;"
+        },
+        {
+          "id": "release",
+          "label": "<b>Candidato e rilascio</b>\nRevisione indipendente per il\nrilascio in modalità automatica",
+          "kind": "hw",
+          "x": 938,
+          "y": 532,
+          "w": 258,
+          "h": 96,
+          "src": "VERIFIED FULL_REFERENCE §26",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;fontStyle=0;"
+        },
+        {
+          "id": "checks",
+          "label": "<b>NOVITÀ · Verifica skill</b>\nPacchetto → percorso caricato\n→ comportamento osservato",
+          "kind": "control",
+          "x": 1233,
+          "y": 532,
+          "w": 258,
+          "h": 96,
+          "src": "VERIFIED SKILL.md e CODEX_RUNTIME_PROFILE.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        }
+      ],
+      "edges": [
+        {
+          "from": "upe",
+          "to": "inspect",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "inspect",
+          "to": "work",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "work",
+          "to": "verify",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "verify",
+          "to": "deliver",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "upe",
+          "to": "kernel",
+          "label": "",
+          "style": "control"
+        },
+        {
+          "from": "inspect",
+          "to": "reference",
+          "label": "",
+          "style": "control"
+        },
+        {
+          "from": "work",
+          "to": "profiles",
+          "label": "",
+          "style": "control"
+        },
+        {
+          "from": "verify",
+          "to": "assurance",
+          "label": "",
+          "style": "control"
+        },
+        {
+          "from": "deliver",
+          "to": "evidence",
+          "label": "",
+          "style": "control"
+        },
+        {
+          "from": "kernel",
+          "to": "charter",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "reference",
+          "to": "rubric",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "profiles",
+          "to": "caps",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "assurance",
+          "to": "release",
+          "label": "",
+          "style": "data"
+        },
+        {
+          "from": "evidence",
+          "to": "checks",
+          "label": "",
+          "style": "data"
+        }
+      ],
+      "notes": [
+        {
+          "text": "<b>LEGGI DA SINISTRA A DESTRA</b> · Flusso operativo in blu. Sotto, riferimenti e controlli della skill.",
+          "x": 70,
+          "y": 91,
+          "w": 840,
+          "h": 28
+        },
+        {
+          "text": "<b>LEGENDA</b> · Blu: flusso · Viola: moduli · Verde: novità · Grigio: principi e meccanismi conservati",
+          "x": 70,
+          "y": 690,
+          "w": 1150,
+          "h": 28
+        },
+        {
+          "text": "<b>VERIFICA DEL CANDIDATO</b> · 3 casi eseguiti in Codex su 35 dichiarati. Routing implicito e rilascio formale ancora da verificare.",
+          "x": 70,
+          "y": 727,
+          "w": 1400,
+          "h": 28
+        }
+      ]
+    },
+    {
+      "name": "Cosa cambia",
+      "title": "UPE 5.6.0.4 → 6.0.0 · aggiunte e rimozioni (source: Denys/UPE_v5.6 · agent/upe-6-foundation @ 8d03a77)",
+      "nodes": [
+        {
+          "id": "delta",
+          "label": "<b>Migrazione a UPE 6</b>\nAvvio Explore\nConfronta le cinque modifiche",
+          "kind": "audio",
+          "x": 68,
+          "y": 400,
+          "w": 252,
+          "h": 94,
+          "src": "VERIFIED README.md · Decisions",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "old_tier",
+          "label": "<b>TOLTO · Catalogo GPT-5.6</b>\nSol, Terra e Luna come profilo attivo",
+          "kind": "connector",
+          "x": 450,
+          "y": 145,
+          "w": 388,
+          "h": 76,
+          "src": "VERIFIED 5.6 Full Reference §9",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "new_tier",
+          "label": "<b>NUOVO · Profili per superficie</b>\nDisponibilità e controlli verificati sul runtime",
+          "kind": "control",
+          "x": 1040,
+          "y": 145,
+          "w": 428,
+          "h": 76,
+          "src": "VERIFIED 6.0 Full Reference §9",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "old_host",
+          "label": "<b>TOLTO · Preset Codex di una macchina</b>\nSandbox e approvazioni fissati nel profilo",
+          "kind": "connector",
+          "x": 450,
+          "y": 275,
+          "w": 388,
+          "h": 76,
+          "src": "VERIFIED 5.6 CODEX_RUNTIME_PROFILE.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "new_host",
+          "label": "<b>NUOVO · Controlli della sessione</b>\nPermessi e strumenti verificati nel contesto attivo",
+          "kind": "control",
+          "x": 1040,
+          "y": 275,
+          "w": 428,
+          "h": 76,
+          "src": "VERIFIED 6.0 CODEX_RUNTIME_PROFILE.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "old_state",
+          "label": "<b>TOLTO L’OBBLIGO · Ledger e runtime card</b>\nRegistri richiesti per lavoro non banale",
+          "kind": "connector",
+          "x": 450,
+          "y": 405,
+          "w": 388,
+          "h": 76,
+          "src": "VERIFIED 5.6 Full Reference §5",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "new_state",
+          "label": "<b>AGGIORNATO · Registri facoltativi</b>\nStato per complessità, confronto o ripresa",
+          "kind": "reference",
+          "x": 1040,
+          "y": 405,
+          "w": 428,
+          "h": 76,
+          "src": "VERIFIED 6.0 Full Reference §5",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "old_load",
+          "label": "<b>TOLTO · Frontmatter extra installato</b>\nLa copia installata falliva il validatore",
+          "kind": "connector",
+          "x": 450,
+          "y": 535,
+          "w": 388,
+          "h": 76,
+          "src": "VERIFIED README.md · baseline",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "new_load",
+          "label": "<b>NUOVO · Verifica del percorso caricato</b>\nPacchetto, discovery e comportamento distinti",
+          "kind": "control",
+          "x": 1040,
+          "y": 535,
+          "w": 428,
+          "h": 76,
+          "src": "VERIFIED 6.0 SKILL.md",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "old_score",
+          "label": "<b>RIVISTO · Condizione per dare un voto</b>\nLa vecchia rubrica lo ammetteva per audit formali",
+          "kind": "reference",
+          "x": 450,
+          "y": 665,
+          "w": 388,
+          "h": 76,
+          "src": "VERIFIED 5.6 Full Reference §15",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        },
+        {
+          "id": "new_score",
+          "label": "<b>NUOVO · Audit qualitativo di default</b>\nNumeri su richiesta o per confronti comparabili",
+          "kind": "control",
+          "x": 1040,
+          "y": 665,
+          "w": 428,
+          "h": 76,
+          "src": "VERIFIED 6.0 Full Reference §15",
+          "style": "fontSize=16;spacing=8;arcSize=12;fontColor=#16263d;strokeWidth=1.5;"
+        }
+      ],
+      "edges": [
+        {
+          "from": "delta",
+          "to": "old_tier",
+          "label": "",
+          "style": "plain",
+          "exit": [
+            1,
+            0.21
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "delta",
+          "to": "old_host",
+          "label": "",
+          "style": "plain",
+          "exit": [
+            1,
+            0.34
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "delta",
+          "to": "old_state",
+          "label": "",
+          "style": "plain",
+          "exit": [
+            1,
+            0.5
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "delta",
+          "to": "old_load",
+          "label": "",
+          "style": "plain",
+          "exit": [
+            1,
+            0.66
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "delta",
+          "to": "old_score",
+          "label": "",
+          "style": "plain",
+          "exit": [
+            1,
+            0.79
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "old_tier",
+          "to": "new_tier",
+          "label": "sostituito",
+          "style": "data"
+        },
+        {
+          "from": "old_host",
+          "to": "new_host",
+          "label": "sostituito",
+          "style": "data"
+        },
+        {
+          "from": "old_state",
+          "to": "new_state",
+          "label": "reso opzionale",
+          "style": "data"
+        },
+        {
+          "from": "old_load",
+          "to": "new_load",
+          "label": "corretto",
+          "style": "data"
+        },
+        {
+          "from": "old_score",
+          "to": "new_score",
+          "label": "criterio esplicito",
+          "style": "data"
+        }
+      ],
+      "notes": [
+        {
+          "text": "<b>PRIMA</b> · 5.6.0.4",
+          "x": 450,
+          "y": 99,
+          "w": 388,
+          "h": 28
+        },
+        {
+          "text": "<b>DOPO</b> · 6.0.0",
+          "x": 1040,
+          "y": 99,
+          "w": 428,
+          "h": 28
+        },
+        {
+          "text": "<b>LEGENDA</b> · Rosso: rimosso · Verde: introdotto · Viola: rivisto",
+          "x": 450,
+          "y": 791,
+          "w": 1020,
+          "h": 28
+        },
+        {
+          "text": "<b>FONTI</b> · Diff del pacchetto 5.6.0.4 → 6.0.0 e nota decisionale della PR #27.",
+          "x": 450,
+          "y": 826,
+          "w": 1020,
+          "h": 28
+        }
+      ]
+    }
+  ]
+}

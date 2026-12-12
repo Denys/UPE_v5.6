@@ -21,6 +21,15 @@ contracts, templates, and deployment guidance.
 | Keep rubric audits qualitative by default | The first 6.0 candidate audit read the right reference and still emitted an unsolicited score | Applying the rubric yields a qualitative verdict. Numeric results require a request or a material need for a comparable scale. |
 | Experiment with implicit routing | Codex reported an over-budget skills list in the local smoke environment | Measure sensitivity on positive and negative cases in a bounded inventory, then repeat with the normal inventory. Require every sampled positive to select UPE and zero false triggers in the sampled negative cases before enabling a new implicit-routing rule. |
 
+## Explore the structure
+
+The [editable draw.io diagram](diagrams/upe6.drawio) has two pages, one for
+the UPE 6 structure and one for the migration from 5.6.0.4. The [preview
+launcher](diagrams/upe6-explore.html) opens either map in the online viewer.
+Click the **Avvio Explore** node and follow connected shapes. In the editor,
+select a connected shape and choose **Arrange → Explore**. The [JSON
+specification](diagrams/upe6.json) is the diagram's editable build input.
+
 ## Install and check
 
 Copy the complete `skill/upe-v5-6` directory into the intended skill root.
