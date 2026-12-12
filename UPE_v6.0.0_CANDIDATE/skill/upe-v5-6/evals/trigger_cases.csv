@@ -1,0 +1,12 @@
+class,prompt,expected
+positive,Audit and revise these Project Instructions.,trigger
+positive,Build a reusable agent workflow with evals.,trigger
+positive,assurance_mode: FULL_LOOP; formally review this framework.,trigger
+negative,Translate this sentence.,no_trigger
+negative,What is 2+2?,no_trigger
+negative,Summarize this paragraph.,no_trigger
+positive,$upe-v5-6 score my Custom GPT instructions.,trigger
+positive,Which of these two system prompts is better?,trigger
+positive,Improve the AGENTS.md in this repo.,trigger
+negative,Fix the failing test in dsp.cpp.,no_trigger
+negative,"$upe-code commit, push, and open a PR for this change.",no_trigger

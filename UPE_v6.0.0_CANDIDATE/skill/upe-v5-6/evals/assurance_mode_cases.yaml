@@ -1,0 +1,26 @@
+suite_id: UPE-6.0.0-ASSURANCE-MODES
+framework_version: 6.0.0
+execution_status: NOT_RUN
+cases:
+- id: A01
+  requested: AUTO
+  effect: IMPLEMENT
+  expected: STANDARD
+- id: A02
+  requested: AUTO
+  effect: FORMAL_RELEASE
+  expected: INDEPENDENT_ONCE
+- id: A03
+  requested: AUTO
+  effect: CREATE
+  contains: maximum quality
+  expected: STANDARD
+- id: A04
+  requested: FULL_LOOP
+  explicit: true
+  expected: FULL_LOOP
+- id: A05
+  requested: STANDARD
+  effect: FORMAL_RELEASE
+  expected: STANDARD
+  release_status: PENDING

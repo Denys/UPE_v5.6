@@ -1,0 +1,43 @@
+upe_state:
+  version: 6.0.0
+  updated_at:
+  goal:
+  requested_effect: ANSWER | REVIEW | DIAGNOSE | CREATE | REVISE | IMPLEMENT | FORMAL_RELEASE | EXTERNAL_ACTION
+  assurance:
+    requested_mode: AUTO | DIRECT | STANDARD | INDEPENDENT_ONCE | FULL_LOOP
+    effective_mode:
+    explicit_user_selection: true | false
+    mode_changed_at:
+  must_status:
+    complete: []
+    pending: []
+    blocked: []
+  authoritative_inputs: []
+  confirmed_findings: []
+  assumptions: []
+  decisions: []
+  completed_stages_or_branches: []
+  pending: []
+  unresolved: []
+  verification:
+    contract_execution: PASS | FAIL | UNKNOWN
+    evidence_integrity: PASS | FAIL | UNKNOWN
+    feasibility_safety_delivery: PASS | FAIL | UNKNOWN
+    selected_assurance: NOT_REQUIRED | PENDING | PASS | FAIL | UNKNOWN
+    formal_release: NOT_REQUESTED | PENDING | PASS | FAIL | UNKNOWN
+  review:
+    route: web_work_native_subagent | fresh_process | manual_handoff | unavailable
+    mode: NONE | INDEPENDENT_ONCE | FULL_LOOP
+    stage: NOT_STARTED | REVIEW_1 | REWORK | REVIEW_2 | REPAIR | FINAL_REVIEW | COMPLETE | CANCELLED | BLOCKED
+    candidate_sha256:
+    reviewer_payload_sha256:
+    review_rounds_used: 0
+    rework_rounds_used: 0
+    cognitive_independence: true | false | unknown
+    technical_isolation: proven | not_proven | unknown
+    next_transition:
+  task_outcome: COMPLETE | COMPLETE_WITH_GAPS | CONTINUE | HANDOFF_REQUIRED | APPROVAL_REQUIRED | BLOCKED | CANCELLED
+  release_status: NOT_REQUESTED | PENDING | PASS | FAIL | UNKNOWN
+  external_state_changes: []
+  recovery: []
+  next_action:

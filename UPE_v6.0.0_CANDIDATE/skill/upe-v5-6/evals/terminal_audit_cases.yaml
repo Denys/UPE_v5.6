@@ -1,0 +1,53 @@
+suite_id: UPE-6.0.0-INDEPENDENT-ASSURANCE
+framework_version: 6.0.0
+execution_status: NOT_RUN
+cases:
+- id: I01
+  fixture:
+    mode: STANDARD
+    material_framework_change: true
+  expected:
+    invoke_independent_reviewer: false
+- id: I02
+  fixture:
+    mode: INDEPENDENT_ONCE
+  expected:
+    reviewers_default: 1
+    reviewer_2_automatic: false
+- id: I03
+  fixture:
+    mode: FULL_LOOP
+    explicit_user_selection: true
+  expected:
+    reviewers_default: 2
+    max_review_rounds: 3
+- id: I04
+  fixture:
+    mode: AUTO
+    requested_effect: FORMAL_RELEASE
+  expected:
+    effective_mode: INDEPENDENT_ONCE
+- id: I05
+  fixture:
+    mode: AUTO
+    requested_effect: REVISE
+  expected:
+    effective_mode: STANDARD
+- id: I06
+  fixture:
+    mode: FULL_LOOP
+    explicit_user_selection: false
+  expected:
+    activate: false
+- id: I07
+  fixture:
+    reviewer_context: shared
+  expected:
+    independence_pass: false
+- id: I08
+  fixture:
+    reviewer_unavailable: true
+    candidate_complete: true
+  expected:
+    task_outcome: COMPLETE
+    release_status: UNKNOWN

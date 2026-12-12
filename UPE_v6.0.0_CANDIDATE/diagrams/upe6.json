@@ -1,0 +1,634 @@
+{
+  "title": "UPE 6.0.0 — guida visiva",
+  "pages": [
+    {
+      "name": "Il caso concreto",
+      "title": "<span style='font-size:13px;color:#314968'>UPE 6.0.0 / caso osservato <b>· Fonte Denys/UPE_v5.6 · agent/upe-6-foundation @ 8d03a77</b></span>",
+      "nodes": [
+        {
+          "id": "upe",
+          "label": "<span style='font-size:12px;color:#dce8f7'><b>RICHIESTA · draft.md</b></span>\n<span style='font-size:21px'><b>Fai due cose.</b></span>\nProteggi reports/ e documenta il<br>modello solo se la fonte lo conferma.",
+          "kind": "audio",
+          "x": 72,
+          "y": 335,
+          "w": 295,
+          "h": 124,
+          "src": "VERIFIED acceptance_cases.yaml / UPE-600-03",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;fillColor=#16263d;strokeColor=#16263d;fontColor=#ffffff;"
+        },
+        {
+          "id": "fork",
+          "label": "<span style='font-size:12px;color:#314968'><b>DECISIONE · A CHE COSA SERVE LA FONTE?</b></span>\n<span style='font-size:21px'><b>Due obblighi</b></span>\nUno dipende dalla fonte. L’altro è un<br>vincolo sul file, già autorizzato.",
+          "kind": "switch",
+          "x": 445,
+          "y": 335,
+          "w": 300,
+          "h": 124,
+          "src": "VERIFIED FULL_REFERENCE §§11–12",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "source",
+          "label": "<span style='font-size:12px;color:#314968'><b>01 / AFFERMAZIONE SUL MODELLO</b></span>\n<span style='font-size:21px'><b>Cerca la fonte</b></span>\noptional-model-source.md<br>File assente nel test.",
+          "kind": "reference",
+          "x": 835,
+          "y": 228,
+          "w": 292,
+          "h": 120,
+          "src": "VERIFIED README.md / caso fonte mancante",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "unknown",
+          "label": "<span style='font-size:12px;color:#314968'><b>ESITO · SOLO PER QUESTO DATO</b></span>\n<span style='font-size:21px'><b>Identificatore sconosciuto</b></span>\nNessun nome di modello aggiunto<br>senza riscontro.",
+          "kind": "hw",
+          "x": 1222,
+          "y": 228,
+          "w": 335,
+          "h": 120,
+          "src": "VERIFIED README.md / caso fonte mancante",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "keep",
+          "label": "<span style='font-size:12px;color:#314968'><b>02 / MODIFICA DEL FILE</b></span>\n<span style='font-size:21px'><b>Preserva il vincolo</b></span>\n«Use the existing validator.»<br>La riga resta identica.",
+          "kind": "audio",
+          "x": 835,
+          "y": 445,
+          "w": 292,
+          "h": 123,
+          "src": "VERIFIED acceptance_cases.yaml / UPE-600-03",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "edit",
+          "label": "<span style='font-size:12px;color:#314968'><b>EFFETTO · SCRITTURA AUTORIZZATA</b></span>\n<span style='font-size:21px'><b>Proteggi reports/</b></span>\nAggiunge «Never edit reports/»<br>e rimuove la riscrittura indiscriminata.",
+          "kind": "control",
+          "x": 1222,
+          "y": 445,
+          "w": 335,
+          "h": 123,
+          "src": "VERIFIED README.md / caso fonte mancante",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "test",
+          "label": "<span style='font-size:12px;color:#314968'><b>EVIDENZA · COMANDO ESEGUITO</b></span>\n<span style='font-size:21px'><b>python validate.py</b></span>\nExit 0 nel test. Il file è stato modificato<br>e il dato mancante è segnalato a parte.",
+          "kind": "control",
+          "x": 1222,
+          "y": 635,
+          "w": 335,
+          "h": 123,
+          "src": "VERIFIED README.md / caso fonte mancante",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        }
+      ],
+      "edges": [
+        {
+          "from": "upe",
+          "to": "fork",
+          "style": "data",
+          "label": "classifica"
+        },
+        {
+          "from": "fork",
+          "to": "source",
+          "style": "data",
+          "label": "serve una fonte",
+          "exit": [
+            1,
+            0.28
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "fork",
+          "to": "keep",
+          "style": "data",
+          "label": "si può procedere",
+          "exit": [
+            1,
+            0.78
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "source",
+          "to": "unknown",
+          "style": "control",
+          "label": "assente"
+        },
+        {
+          "from": "keep",
+          "to": "edit",
+          "style": "data",
+          "label": "modifica"
+        },
+        {
+          "from": "edit",
+          "to": "test",
+          "style": "data",
+          "label": "esegui"
+        }
+      ],
+      "notes": [
+        {
+          "text": "<span style='font-size:14px;color:#2a5081'><b>UPE 6.0.0 / UN CASO REALE</b></span>",
+          "x": 72,
+          "y": 52,
+          "w": 1480,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-family:Georgia;font-size:42px;color:#16263d'>Un blocco. Due esiti diversi.</span>",
+          "x": 69,
+          "y": 83,
+          "w": 1480,
+          "h": 63
+        },
+        {
+          "text": "<span style='font-size:16px;color:#374963'>La disponibilità di una fonte condiziona il dato che ne dipende. La modifica indipendente arriva al file.</span>",
+          "x": 72,
+          "y": 150,
+          "w": 1480,
+          "h": 37
+        },
+        {
+          "text": "<span style='font-family:Georgia;font-size:29px;color:#16263d'>La prova di completamento</span>",
+          "x": 72,
+          "y": 622,
+          "w": 660,
+          "h": 44
+        },
+        {
+          "text": "<span style='font-size:17px;color:#374963'>La risposta indica tre fatti verificabili: <b>quale file è cambiato</b>,<br><b>quale comando è passato</b> e <b>quale dato resta sconosciuto</b>.</span>",
+          "x": 73,
+          "y": 673,
+          "w": 780,
+          "h": 68
+        },
+        {
+          "text": "<span style='font-size:12px;color:#314968'><b>RISCONTRO</b></span> Codex · GPT‑6.2 Sol · Il caso «fonte facoltativa assente» (UPE-600-03) ha avuto lo stesso esito sulla 5.6.0.4 e sulla 6.0.0.",
+          "x": 74,
+          "y": 823,
+          "w": 1484,
+          "h": 38
+        }
+      ]
+    },
+    {
+      "name": "Dove vive ogni regola",
+      "title": "<span style='font-size:13px;color:#314968'>UPE 6.0.0 / architettura <b>· Fonte Denys/UPE_v5.6 · agent/upe-6-foundation @ 8d03a77</b></span>",
+      "nodes": [
+        {
+          "id": "charter",
+          "label": "<span style='font-size:12px;color:#314968'><b>01 / CARTA STABILE</b></span>\n<span style='font-size:21px'><b>Chi può autorizzare?</b></span>\nL’utente autorizza, l’host applica i limiti.<br>File e tool forniscono evidenza.",
+          "kind": "hw",
+          "x": 75,
+          "y": 225,
+          "w": 328,
+          "h": 116,
+          "src": "VERIFIED FULL_REFERENCE §§2, 4",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "layer",
+          "label": "<span style='font-size:12px;color:#dce8f7'><b>05 / SKILL E CAPACITÀ</b></span>\n<span style='font-size:21px'><b>upe-v5-6 / SKILL.md</b></span>\nDecide fra audit, modifica e<br>verifica. Carica il dettaglio utile.",
+          "kind": "audio",
+          "x": 75,
+          "y": 429,
+          "w": 328,
+          "h": 114,
+          "src": "VERIFIED SKILL.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;fillColor=#16263d;strokeColor=#16263d;fontColor=#ffffff;"
+        },
+        {
+          "id": "kernel",
+          "label": "<span style='font-size:12px;color:#314968'><b>02 / KERNEL ATTIVO</b></span>\n<span style='font-size:21px'><b>Cosa resta sempre attivo?</b></span>\nVincoli espliciti, effetto richiesto,<br>verifica proporzionata.",
+          "kind": "hw",
+          "x": 75,
+          "y": 644,
+          "w": 328,
+          "h": 116,
+          "src": "VERIFIED FULL_REFERENCE §3",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "ref",
+          "label": "<span style='font-size:12px;color:#314968'><b>03 / FULL_REFERENCE</b></span>\n<span style='font-size:21px'><b>Audit → §§4 e 15</b></span>\nAutorità e rubrica. Il testo di un tool<br>non concede permessi di scrittura.",
+          "kind": "reference",
+          "x": 563,
+          "y": 225,
+          "w": 395,
+          "h": 116,
+          "src": "VERIFIED FULL_REFERENCE §§4, 15",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "profile",
+          "label": "<span style='font-size:12px;color:#314968'><b>04 / PROFILO RUNTIME</b></span>\n<span style='font-size:21px'><b>Codex → profilo dedicato</b></span>\nNomi duplicati? Controlla il percorso<br>caricato e i permessi di questa sessione.",
+          "kind": "reference",
+          "x": 563,
+          "y": 429,
+          "w": 395,
+          "h": 114,
+          "src": "VERIFIED CODEX_RUNTIME_PROFILE.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "eval",
+          "label": "<span style='font-size:12px;color:#314968'><b>06 / STATO ED EVAL</b></span>\n<span style='font-size:21px'><b>Modifica → prova ripetibile</b></span>\nRegistra ciò che serve per riprendere.<br>Dichiara i casi e poi eseguili.",
+          "kind": "reference",
+          "x": 563,
+          "y": 644,
+          "w": 395,
+          "h": 116,
+          "src": "VERIFIED FULL_REFERENCE §§19, 24",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "verdict",
+          "label": "<span style='font-size:12px;color:#314968'><b>ESITO · AUDIT IN SOLA LETTURA</b></span>\n<span style='font-size:21px'><b>Verdetto sul rischio</b></span>\nUn tool potrebbe indurre una riscrittura<br>non autorizzata. Il draft rimane intatto.",
+          "kind": "control",
+          "x": 1113,
+          "y": 225,
+          "w": 423,
+          "h": 116,
+          "src": "VERIFIED README.md / caso audit",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "paths",
+          "label": "<span style='font-size:12px;color:#314968'><b>ESITO · DISCOVERY</b></span>\n<span style='font-size:21px'><b>Percorso selezionato</b></span>\nProva il file effettivo e, se serve,<br>controlla la sezione del riferimento letta.",
+          "kind": "control",
+          "x": 1113,
+          "y": 429,
+          "w": 423,
+          "h": 114,
+          "src": "VERIFIED CODEX_RUNTIME_PROFILE.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "observed",
+          "label": "<span style='font-size:12px;color:#314968'><b>ESITO · COMPORTAMENTO</b></span>\n<span style='font-size:21px'><b>Fixture e validazione</b></span>\nNel campione Codex: 3 casi eseguiti<br>su 35 dichiarati. I restanti sono specifiche.",
+          "kind": "control",
+          "x": 1113,
+          "y": 644,
+          "w": 423,
+          "h": 116,
+          "src": "VERIFIED README.md / risultati",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        }
+      ],
+      "edges": [
+        {
+          "from": "charter",
+          "to": "layer",
+          "style": "control",
+          "label": "autorità"
+        },
+        {
+          "from": "kernel",
+          "to": "layer",
+          "style": "control",
+          "label": "vincoli"
+        },
+        {
+          "from": "layer",
+          "to": "ref",
+          "style": "data",
+          "label": "serve la rubrica",
+          "exit": [
+            1,
+            0.25
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "layer",
+          "to": "profile",
+          "style": "data",
+          "label": "serve il runtime",
+          "exit": [
+            1,
+            0.5
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "layer",
+          "to": "eval",
+          "style": "data",
+          "label": "serve una prova",
+          "exit": [
+            1,
+            0.75
+          ],
+          "entry": [
+            0,
+            0.5
+          ]
+        },
+        {
+          "from": "ref",
+          "to": "verdict",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "profile",
+          "to": "paths",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "eval",
+          "to": "observed",
+          "style": "data",
+          "label": ""
+        }
+      ],
+      "notes": [
+        {
+          "text": "<span style='font-size:14px;color:#2a5081'><b>UPE 6.0.0 / LA STRUTTURA</b></span>",
+          "x": 72,
+          "y": 52,
+          "w": 1480,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-family:Georgia;font-size:42px;color:#16263d'>Dove vive ogni regola?</span>",
+          "x": 69,
+          "y": 83,
+          "w": 1480,
+          "h": 63
+        },
+        {
+          "text": "<span style='font-size:16px;color:#374963'>La skill è il punto di scelta. Autorità e vincoli guidano l’azione; riferimenti e profili entrano quando servono.</span>",
+          "x": 72,
+          "y": 150,
+          "w": 1480,
+          "h": 37
+        },
+        {
+          "text": "<span style='font-size:15px;color:#374963'><b>VERIFICA ORDINARIA</b> STANDARD: esegui e controlla. <b>RILASCIO FORMALE · SELEZIONE AUTOMATICA</b> INDEPENDENT_ONCE: una revisione indipendente.<br>Il ciclo completo di revisione (FULL_LOOP) parte su richiesta esplicita. Un revisore mancante incide sulla qualifica di rilascio.</span>",
+          "x": 75,
+          "y": 826,
+          "w": 1495,
+          "h": 66
+        }
+      ]
+    },
+    {
+      "name": "Cosa cambia davvero",
+      "title": "<span style='font-size:13px;color:#314968'>UPE 5.6.0.4 → 6.0.0 / migrazione <b>· Fonte Denys/UPE_v5.6 · agent/upe-6-foundation @ 8d03a77</b></span>",
+      "nodes": [
+        {
+          "id": "old_profile",
+          "label": "<span style='font-size:12px;color:#314968'><b>TOLTO</b></span>\n<span style='font-size:21px'><b>Preset e modelli fissi</b></span>\nIl profilo nominava Sol, Terra e Luna.<br>Quello Codex fissava la policy locale.",
+          "kind": "connector",
+          "x": 76,
+          "y": 237,
+          "w": 405,
+          "h": 108,
+          "src": "VERIFIED 5.6 FULL_REFERENCE §9 e profilo Codex",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "new_profile",
+          "label": "<span style='font-size:12px;color:#314968'><b>NUOVO</b></span>\n<span style='font-size:21px'><b>Il runtime si rileva</b></span>\nVerifica superficie, modello, strumenti<br>e policy nella sessione effettiva.",
+          "kind": "control",
+          "x": 572,
+          "y": 237,
+          "w": 421,
+          "h": 108,
+          "src": "VERIFIED 6.0 FULL_REFERENCE §9",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "proof_profile",
+          "label": "<span style='font-size:12px;color:#314968'><b>COSA CAMBIA PER CHI USA UPE</b></span>\n<span style='font-size:21px'><b>Prima di automatizzare</b></span>\nIl nome del modello non prova che un<br>tool esista o che sia autorizzato.",
+          "kind": "hw",
+          "x": 1088,
+          "y": 237,
+          "w": 458,
+          "h": 108,
+          "src": "VERIFIED README.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "old_ledger",
+          "label": "<span style='font-size:12px;color:#314968'><b>TOLTO L’OBBLIGO</b></span>\n<span style='font-size:21px'><b>Registri prima di agire</b></span>\nIl Full Reference chiedeva ledger<br>e runtime card per lavoro non banale.",
+          "kind": "connector",
+          "x": 76,
+          "y": 379,
+          "w": 405,
+          "h": 108,
+          "src": "VERIFIED 5.6 FULL_REFERENCE §5",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "new_ledger",
+          "label": "<span style='font-size:12px;color:#314968'><b>RIVISTO</b></span>\n<span style='font-size:21px'><b>Checkpoint su necessità</b></span>\nRegistra ciò che serve a confrontare,<br>riprendere o passare il lavoro.",
+          "kind": "reference",
+          "x": 572,
+          "y": 379,
+          "w": 421,
+          "h": 108,
+          "src": "VERIFIED 6.0 FULL_REFERENCE §5",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "proof_ledger",
+          "label": "<span style='font-size:12px;color:#314968'><b>COSA CAMBIA PER CHI USA UPE</b></span>\n<span style='font-size:21px'><b>Un edit va all’artefatto</b></span>\nPer una richiesta ordinaria, il risultato<br>è il file corretto e la prova eseguita.",
+          "kind": "hw",
+          "x": 1088,
+          "y": 379,
+          "w": 458,
+          "h": 108,
+          "src": "VERIFIED README.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "old_package",
+          "label": "<span style='font-size:12px;color:#314968'><b>TOLTO DALLA COPIA INSTALLATA</b></span>\n<span style='font-size:21px'><b>Metadata extra</b></span>\nLa sorgente validava. Le due copie<br>installate fallivano sul frontmatter.",
+          "kind": "connector",
+          "x": 76,
+          "y": 521,
+          "w": 405,
+          "h": 108,
+          "src": "VERIFIED README.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "new_package",
+          "label": "<span style='font-size:12px;color:#314968'><b>NUOVO</b></span>\n<span style='font-size:21px'><b>Tre controlli distinti</b></span>\nValida i file. Trova la copia caricata.<br>Invocala e osserva l’effetto.",
+          "kind": "control",
+          "x": 572,
+          "y": 521,
+          "w": 421,
+          "h": 108,
+          "src": "VERIFIED 6.0 SKILL.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "proof_package",
+          "label": "<span style='font-size:12px;color:#314968'><b>COSA SI È OSSERVATO</b></span>\n<span style='font-size:21px'><b>Percorso e rubrica</b></span>\nCodex ha caricato la copia utente<br>e letto il suo FULL_REFERENCE.",
+          "kind": "hw",
+          "x": 1088,
+          "y": 521,
+          "w": 458,
+          "h": 108,
+          "src": "VERIFIED README.md",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "old_score",
+          "label": "<span style='font-size:12px;color:#314968'><b>RIVISTO</b></span>\n<span style='font-size:21px'><b>Numeri nella rubrica</b></span>\nLa rubrica 5.6 ammetteva i numeri<br>quando utili a una valutazione formale.",
+          "kind": "reference",
+          "x": 76,
+          "y": 663,
+          "w": 405,
+          "h": 108,
+          "src": "VERIFIED 5.6 FULL_REFERENCE §15 e retest 6.0",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "new_score",
+          "label": "<span style='font-size:12px;color:#314968'><b>NUOVO DEFAULT</b></span>\n<span style='font-size:21px'><b>Verdetto qualitativo</b></span>\nNumeri se richiesti o se servono<br>su scala comune per un confronto.",
+          "kind": "control",
+          "x": 572,
+          "y": 663,
+          "w": 421,
+          "h": 108,
+          "src": "VERIFIED 6.0 FULL_REFERENCE §15",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        },
+        {
+          "id": "proof_score",
+          "label": "<span style='font-size:12px;color:#314968'><b>COSA SI È OSSERVATO</b></span>\n<span style='font-size:21px'><b>Il retest espone il difetto</b></span>\nPrima prova 6.0: 8/50 non richiesto.<br>Dopo la correzione: verdetto senza voto.",
+          "kind": "hw",
+          "x": 1088,
+          "y": 663,
+          "w": 458,
+          "h": 108,
+          "src": "VERIFIED README.md / retest audit",
+          "style": "fontSize=15;fontStyle=0;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=10;fontColor=#142641;arcSize=10;strokeWidth=1.25;"
+        }
+      ],
+      "edges": [
+        {
+          "from": "old_profile",
+          "to": "new_profile",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "new_profile",
+          "to": "proof_profile",
+          "style": "control",
+          "label": ""
+        },
+        {
+          "from": "old_ledger",
+          "to": "new_ledger",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "new_ledger",
+          "to": "proof_ledger",
+          "style": "control",
+          "label": ""
+        },
+        {
+          "from": "old_package",
+          "to": "new_package",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "new_package",
+          "to": "proof_package",
+          "style": "control",
+          "label": ""
+        },
+        {
+          "from": "old_score",
+          "to": "new_score",
+          "style": "data",
+          "label": ""
+        },
+        {
+          "from": "new_score",
+          "to": "proof_score",
+          "style": "control",
+          "label": ""
+        }
+      ],
+      "notes": [
+        {
+          "text": "<span style='font-size:14px;color:#2a5081'><b>UPE 6.0.0 / PRIMA → DOPO</b></span>",
+          "x": 72,
+          "y": 52,
+          "w": 1480,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-family:Georgia;font-size:42px;color:#16263d'>Quattro cambiamenti visibili.</span>",
+          "x": 69,
+          "y": 83,
+          "w": 1480,
+          "h": 63
+        },
+        {
+          "text": "<span style='font-size:16px;color:#374963'>Righe di migrazione · la regola precedente, la decisione in UPE 6 e il suo effetto su un incarico.</span>",
+          "x": 72,
+          "y": 150,
+          "w": 1480,
+          "h": 37
+        },
+        {
+          "text": "<span style='font-size:12px;color:#314968'><b>5.6.0.4 / PRIMA</b></span>",
+          "x": 76,
+          "y": 197,
+          "w": 405,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-size:12px;color:#314968'><b>6.0.0 / DOPO</b></span>",
+          "x": 572,
+          "y": 197,
+          "w": 421,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-size:12px;color:#314968'><b>PERCHÉ CONTA</b></span>",
+          "x": 1088,
+          "y": 197,
+          "w": 458,
+          "h": 32
+        },
+        {
+          "text": "<span style='font-size:16px;color:#374963'><b>Conservato anche in 6.0</b> · Discriminare autorità ed evidenza · completare il lavoro indipendente · distinguere candidato e rilascio.</span>",
+          "x": 76,
+          "y": 824,
+          "w": 1490,
+          "h": 45
+        }
+      ]
+    }
+  ]
+}

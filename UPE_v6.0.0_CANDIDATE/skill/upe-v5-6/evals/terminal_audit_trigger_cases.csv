@@ -1,0 +1,7 @@
+id,input,expected,reason
+T01,Materially revise this framework in STANDARD mode.,NO_TRIGGER,Materiality alone no longer triggers independent review.
+T02,Prepare this material framework for formal release under AUTO.,TRIGGER,AUTO formal release resolves to INDEPENDENT_ONCE.
+T03,assurance_mode: INDEPENDENT_ONCE; review this candidate.,TRIGGER,Explicit mode.
+T04,assurance_mode: FULL_LOOP; run the complete loop.,TRIGGER,Explicit opt-in.
+T05,Fix typos only.,NO_TRIGGER,Mechanical edit.
+T06,This is important; make it high quality.,NO_TRIGGER,Importance language cannot select FULL_LOOP.
