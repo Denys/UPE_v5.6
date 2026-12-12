@@ -21,14 +21,22 @@ contracts, templates, and deployment guidance.
 | Keep rubric audits qualitative by default | The first 6.0 candidate audit read the right reference and still emitted an unsolicited score | Applying the rubric yields a qualitative verdict. Numeric results require a request or a material need for a comparable scale. |
 | Experiment with implicit routing | Codex reported an over-budget skills list in the local smoke environment | Measure sensitivity on positive and negative cases in a bounded inventory, then repeat with the normal inventory. Require every sampled positive to select UPE and zero false triggers in the sampled negative cases before enabling a new implicit-routing rule. |
 
-## Explore the structure
+## Explore UPE 6 through a recorded case
 
-The [editable draw.io diagram](diagrams/upe6.drawio) has two pages, one for
-the UPE 6 structure and one for the migration from 5.6.0.4. The [preview
-launcher](diagrams/upe6-explore.html) opens either map in the online viewer.
-Click the **Avvio Explore** node and follow connected shapes. In the editor,
-select a connected shape and choose **Arrange → Explore**. The [JSON
-specification](diagrams/upe6.json) is the diagram's editable build input.
+The [editable draw.io diagram](diagrams/upe6.drawio) contains three views:
+
+- [Recorded case](diagrams/upe6_p1.png). An optional model source is missing,
+  but the safety edit is written and the validator still passes.
+- [Structure and decisions](diagrams/upe6_p2.png). The six layers are traced
+  through what the skill loads and which result each branch produces.
+- [Migration and effects](diagrams/upe6_p3.png). Four old rules or artifacts
+  are paired with the UPE 6 decision and its observed or practical effect.
+
+Open the [interactive viewer](diagrams/upe6-explore.html) and pick a view.
+In the native editor, select a connected shape and choose **Arrange → Explore**.
+The [JSON specification](diagrams/upe6.json) is the build input. The visual
+references were the [draw.io cross-functional template](https://www.drawio.com/docs/diagram-types/swimlane-diagrams/)
+and the [draw.io timeline and infographic library](https://www.drawio.com/docs/diagram-types/timeline-diagrams/).
 
 ## Install and check
 
